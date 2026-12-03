@@ -1,0 +1,22 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local transfer bundle remains source evidence, not application source.
+transfer-pack/
+
+# Local database backups must never be committed.
+backups/
+
+# Application dependencies, builds, local data, and secrets
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/coverage/
+apps/web/data/*.db
+apps/web/data/*.db-*
+apps/web/data/replay/
+apps/web/.env*
+!apps/web/.env.example
