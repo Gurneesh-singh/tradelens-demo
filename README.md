@@ -1,30 +1,30 @@
 # TradeLens
 
-TradeLens is a local-first desktop web application for Indian stock and options traders. It connects trade records, decision evidence, personal rules, reviews, investment theses, and historical practice while keeping financial results separate from discipline assessments.
+TradeLens is a local-first trading journal and review workspace for Indian stock and options traders. It connects trade records and performance analytics with the reasoning behind each decision.
 
-## Repository layout
+## Current progress
 
-- `apps/web` - Next.js full-stack application
-- `docs` - current engineering decisions and requirements traceability
-- `transfer-pack` - imported planning evidence; intentionally excluded from Git
+- **Trade workspace.** Separate Actual and Simulation accounts, manual position tracking, Groww equity and F&O imports, and performance analytics.
+- **Journal and reviews.** Guided entry plans and exit reviews, a review queue, and optional AI assistance that turns typed or spoken input into an editable draft for confirmation.
+- **Market Replay.** Historical playback controls for one-minute Upstox candles and a one-second BTCUSDT dataset.
 
-## Current milestone
-
-Broker import checkpoint 4B adds a confirmed Groww Stocks P&L workflow. An Actual-account user can upload the original `.xlsx`, reconcile its Trade Level, Scrip Level, P&L and charge totals, confirm ambiguous intraday directions, and save closed and open lots transactionally. File and row fingerprints prevent duplicate imports, import history remains auditable, Groww dates retain date-only precision, and report-level charges are not falsely allocated to individual positions. Checkpoints 3A and 3B remain intact.
+Rulebook assessments, ThesisTrack, and simulated order execution are still planned.
 
 ## Local setup
 
-The project targets Node.js 24. A current Node.js 22 release also works.
+Use Node.js 24 LTS or Node.js 22.13+.
 
 ```powershell
 cd apps/web
 Copy-Item .env.example .env.local
-npm install
+npm ci
 npm run db:migrate
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open the address printed by the dev server and select **New account**. The local database starts empty.
+
+Manual trade tracking and journaling work with the default configuration. See the [web app guide](apps/web/README.md) for Azure, Upstox, and BTCUSDT Replay setup.
 
 ## Verification
 
@@ -33,4 +33,8 @@ cd apps/web
 npm run check
 ```
 
-The checked-in fixtures are deterministic. Paid AI services and market-data subscriptions are not required for development.
+## Project documentation
+
+- [Project overview and architecture](PROJECT.md)
+- [Engineering change log](docs/engineering-change-log.md)
+- [Product and engineering decisions](docs/decisions.md)

@@ -1,6 +1,6 @@
 # TradeLens web app
 
-Local-first trading journal and decision-support workspace. The current milestone establishes the application shell, database foundation, and exact realised P&L calculation. Dashboard figures are synthetic preview data.
+The Next.js application for TradeLens. Local accounts, trades, and journal entries are stored in a local SQLite-compatible database by default.
 
 ## Requirements
 
@@ -11,14 +11,22 @@ Local-first trading journal and decision-support workspace. The current mileston
 
 ```powershell
 Copy-Item .env.example .env.local
-npm install
+npm ci
 npm run db:migrate
 npm run dev
 ```
 
-Open <http://127.0.0.1:3000>.
+Open the address printed by the dev server and select **New account**.
 
 The default database is stored at `data/tradelens.db` and is ignored by Git.
+
+## Optional integrations
+
+Configure service credentials in `.env.local`. The variable names and defaults are listed in [`.env.example`](.env.example).
+
+- **AI-assisted Journal.** Configure an Azure OpenAI text deployment for structured extraction. Azure Speech configuration enables push-to-talk transcription and spoken prompts.
+- **Indian-market Replay.** Configure an Upstox Analytics token for authenticated instrument search and one-minute historical candles.
+- **BTCUSDT Replay.** Place the Binance spot archive for 30 November 2026 at `data/replay/BTCUSDT-1s-2026-11-30.zip`. Replay loads one UTC hour at a time from that archive.
 
 ## Quality checks
 
@@ -28,11 +36,4 @@ npm run test
 npm run build
 ```
 
-## Current scope
-
-- Responsive dashboard shell with clearly labelled synthetic data
-- SQLite/libSQL schema for users, actual/simulation accounts, instruments, and fills
-- Idempotent checked-in SQL migration runner
-- Integer-paise realised P&L domain calculation with long, short, and charge test coverage
-
-Authentication, manual entry, Groww import, analytics, replay, rulebook, reviews, and AI workflows are subsequent milestones. See the repository-level `docs/decisions.md` and `docs/requirements-traceability.md` for the authoritative implementation baseline.
+See the [project overview](../../PROJECT.md) for the current feature status.

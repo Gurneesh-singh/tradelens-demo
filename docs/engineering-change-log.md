@@ -796,3 +796,12 @@ Statuses: **Proposed**, **Approved**, **Implemented**, **Verified**, **Rejected*
 - **Learning note:** Reusing a proven component style reduces the chance that new markup appears unstyled when a local browser temporarily holds an older stylesheet.
 - **Viva question:** Why not change the BTC or Upstox code? The defect is in shared presentation, not in data parsing or provider behavior.
 - **Approval record:** The owner supplied the screenshot and explicitly requested the fix.
+
+### TL-CHANGE-0034 - Refresh the project documentation
+
+- **Date:** 2026-12-03
+- **Classification:** Documentation
+- **Previous behaviour:** The main README and web app guide described older milestones, while a separate setup guide carried the current feature list.
+- **Approach:** Document the current feature status and quick start in the root README. Keep optional provider and dataset configuration in the web app guide, consolidating the separate setup guide.
+- **Verification:** Checked setup commands against the application scripts and configuration names against the example environment file.
+- **Learning note:** A project README is the entry point for running the current application. The engineering log preserves the sequence of changes.
